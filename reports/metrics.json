@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "dataset_size": 2000,
+  "train_size": 1400,
+  "test_size": 600,
+  "threshold": 0.5,
+  "accuracy": 0.715,
+  "precision": 0.6419753086419753,
+  "recall": 0.4792626728110599,
+  "f1": 0.5488126649076517,
+  "roc_auc": 0.7520183850513169,
+  "brier_score": 0.191091293955483,
+  "majority_baseline_accuracy": 0.6383333333333333,
+  "confusion_matrix_tn_fp_fn_tp": [
+    325,
+    58,
+    113,
+    104
+  ],
+  "train_cv_roc_auc_mean": 0.7670335748658665,
+  "mean_inference_ms": 2.8512771199999065,
+  "external_api_cost_usd_per_100": 0
+}
