@@ -6,6 +6,7 @@
   <title>EnquiryIQ — Admissions workspace</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/app.js" defer></script>
+  <script src="/static/walkthrough.js" defer></script>
 </head>
 <body>
 <aside class="sidebar">
@@ -50,6 +51,7 @@
 <footer><span><i class="live-dot"></i> Local scoring · No external call to score</span><span>Made for better conversations, not automated decisions.</span></footer>
 </main></div>
 <dialog id="detail"><button class="close" aria-label="Close details">×</button><div id="detail-content"></div></dialog>
-<dialog id="tour"><button class="close" aria-label="Close guided tour">×</button><div class="tour-top"><span class="outline-badge">THE 60-SECOND WALKTHROUGH</span><span id="tour-progress"></span></div><div id="tour-content"></div><div class="tour-bottom"><button id="tour-back" class="button secondary">← Back</button><div id="tour-dots"></div><button id="tour-next" class="button primary">Next →</button></div></dialog>
+<dialog id="tour" aria-labelledby="welcome-title"><button class="close" aria-label="Close welcome">×</button><span class="outline-badge">WELCOME TO ENQUIRYIQ</span><h2 id="welcome-title">Your first enquiry.<br>Your next best step.</h2><p>A hands-on, 8-step walkthrough. We’ll show you exactly where to click—from your first lead card to an explainable score.</p><div class="welcome-path"><span>01 <b>Explore</b><small>Find a promising lead</small></span><i>→</i><span>02 <b>Score</b><small>Try a fictional enquiry</small></span><i>→</i><span>03 <b>Understand</b><small>Inspect the evidence</small></span></div><p class="welcome-note">About 2 minutes · No API key needed · No messages sent<br>The tour loads a sample scenario. You stay in control of every click.</p><div class="tour-bottom"><button id="welcome-skip" class="button secondary">Explore on my own</button><button id="welcome-start" class="button primary">Start walkthrough →</button></div></dialog>
+<section id="coach" hidden role="region" aria-label="Interactive walkthrough"><div class="coach-top"><span id="coach-progress"></span><button id="coach-exit" aria-label="Exit walkthrough">×</button></div><div class="coach-track"><span id="coach-fill"></span></div><h2 id="coach-title" tabindex="-1"></h2><p id="coach-copy"></p><div id="coach-task" role="status"></div><div class="coach-controls"><button id="coach-back" class="button secondary">← Back</button><button id="coach-next" class="button primary">Next →</button></div><small>Replay anytime from Guided demo or the ? button.</small></section>
 <div id="toast" role="status" hidden></div>
 </body></html>

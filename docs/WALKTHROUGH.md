@@ -1,21 +1,55 @@
-# Walkthrough and submission checklist
+# EnquiryIQ · Reviewer walkthrough & recording plan
 
-## Suggested 3–5 minute recording (record in your own voice)
+## Reviewer quick start
 
-- **0:00–0:35 — Problem:** show the ranked queue. Explain this is a synthetic-only prioritisation prototype, not a live customer system.
-- **0:35–1:20 — Demo:** filter high priority, search a course, open reasons. Score a referral with 15-minute response, one follow-up, start in 7 days and fees requested. Contrast with a remote Instagram enquiry with a long delay. Explain suggested actions are a separate policy.
-- **1:20–2:15 — Pipeline:** show `generate()` and the training pipeline. Describe Bernoulli outcomes, 2,000 rows, the 70/30 split, train-only preprocessing and no LLM/API keys.
-- **2:15–3:00 — Explainability:** show `predict()`. Explain standardised numeric coefficients, one-hot category groups, largest absolute log-odds contributions and why association is not causation.
-- **3:00–3:40 — Evidence:** show the evaluation report, 24 cases, and run tests. Mention 71.5% accuracy versus 63.8% majority baseline; acknowledge recall of 47.9% and synthetic limitations.
-- **3:40–4:30 — Tradeoffs:** $0 external inference fee is not zero hosting cost. Explain real-data chronological splitting, calibration, fairness, privacy and human review. Acknowledge AI assistance and be prepared to explain the code.
+1. Follow the [README setup](../README.md#run-locally), train the model, and launch the app.
+2. On the welcome screen select **Start walkthrough →**. The eight-step guide highlights real controls and waits for key actions.
+3. Complete the queue → reasons → scenario → score → insights flow. No API key or paid request is required.
+4. Read the [evaluation report](../reports/EVALUATION.md) for methodology, test cases, cost and limitations.
 
-## Before submitting
+New users can follow the full [click-by-click user guide](USER_GUIDE.md). The walkthrough does not send messages, submit the task, or record a video.
 
-- [ ] Run setup from a fresh environment; train, test, launch.
-- [ ] Read the code and verify you understand it; do not claim authorship without acknowledging assistance where appropriate.
-- [ ] Confirm repository visibility and give reviewers access. Do not publish the confidential task PDF or private email contents.
-- [ ] Record your actual screen walkthrough (this repository includes a script, **not** a completed video).
-- [ ] Share the recording using the access setting requested in the email; avoid showing private mailbox/account information.
-- [ ] Provide a live demo if possible, or use the short screen demo. A local Arena preview is temporary, not a permanent deployment.
-- [ ] Check links in an incognito/private window; private repository access must be separately granted to reviewers.
-- [ ] Submit once via the email's task form with task ID AI-C before **16 December 2026, 11:59 PM IST**. Use the email fallback only if the form fails. Nothing has been submitted automatically.
+## Recording preparation
+
+- Use fictional inputs only. Close your mailbox and hide terminals containing secrets.
+- Run `python -m scripts.train` and `python -m pytest -q` beforehand.
+- Open the app in one tab and `reports/EVALUATION.md` in another.
+- Reset to the enquiry workspace; select **Guided demo** to replay onboarding.
+- Record a real 3–5 minute screen walkthrough in your own voice. The script below is a guide, not a completed recording.
+
+## Four-minute script: clicks and concise narration
+
+| Time | On-screen action | Suggested narration |
+|---|---|---|
+| 0:00–0:25 | Show welcome; start the guided walkthrough. | “EnquiryIQ helps an admissions team decide which fictional enquiries to contact first. The built-in guide makes the workflow usable without a separate explanation.” |
+| 0:25–0:50 | Show summary; click High; Next; open a card’s View reasons. | “The queue is ranked by estimated joining likelihood. Here I can inspect the three strongest model signals and the suggested next action.” |
+| 0:50–1:25 | Continue to Scoring studio; click Ready to join; Generate score. | “I’ll load a fictional referral example. The trained local model returns a score out of 100, three explanations and a follow-up action. No external AI request is needed for scoring.” |
+| 1:25–1:50 | Inspect the result; optionally add it to the demo queue. | “These explanations are feature contributions to the fitted model, not causal claims. Added leads are temporary and disappear on refresh.” |
+| 1:50–2:10 | Show the optional draft control; continue without clicking if avoiding charges. | “Follow-up drafting is optional. It uses a local template without credentials, or Arena if configured. Generated text needs human review and is never sent automatically.” |
+| 2:10–2:45 | Continue to Model insights. | “The dataset has 2,000 synthetic enquiries: 1,400 training and 600 held out. Accuracy is 71.5%, precision 64.2%, and recall 47.9%, compared with a 63.8% majority baseline. The limited recall is a clear tradeoff.” |
+| 2:45–3:15 | Show `scripts/train.py` and `app/model.py`. | “Seeded generation produces noisy joined outcomes. The pipeline fits one-hot encoding, numeric standardisation and logistic regression on training data only. Explanations group contributions by original field.” |
+| 3:15–3:40 | Show evaluation report, 24 cases and test result. | “The report includes 24 inspectable held-out cases and all 600 predictions. Local scoring has no external API fee, although hosting still costs money. Arena draft costs depend on token rates.” |
+| 3:40–4:10 | Return to limitations and finish tour. | “This measures synthetic assumptions, not proven real-world performance. Real use needs consented data, chronological validation, calibration, fairness checks and access controls. AI assistance was used, and I have reviewed the implementation.” |
+
+Only say you have reviewed the implementation after actually doing so. Be prepared to explain the code and tradeoffs in the interview.
+
+## Submission readiness
+
+### Included
+- [x] Synthetic dataset, reproducible training and scoring API.
+- [x] Interactive workspace, scenario form and model explanations.
+- [x] First-visit welcome, action-aware walkthrough and replay controls.
+- [x] Evaluation report, at least 20 cases, accuracy, precision, recall and scoring-cost discussion.
+- [x] Setup instructions, assumptions, known limitations and example environment configuration.
+- [x] User guide and recording script.
+
+### Still requires your action
+- [ ] Run setup, training and tests in your submission environment.
+- [ ] Review and understand the code; acknowledge assistance where appropriate.
+- [ ] Confirm reviewers have access to the private repository. Do not publish the confidential task PDF or private email.
+- [ ] Record the required 3–5 minute screen walkthrough; upload it and configure the requested sharing permissions.
+- [ ] Provide a stable live demo if desired, or use the recording. The Arena preview is temporary, not a permanent deployment.
+- [ ] Verify all links in a private/incognito window; private repository reviewer access must be granted separately.
+- [ ] Submit task ID **AI-C** through the email’s form before **16 December 2026, 11:59 PM IST**. Use the email fallback only if the form fails.
+
+**No video, deployment, reviewer access grant or task submission is automatically completed by this walkthrough.**
