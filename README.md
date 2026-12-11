@@ -90,6 +90,28 @@ The prototype has no authentication or rate limiting. **Do not deploy this with 
 - **Scoring studio:** ready-to-join / exploring / nurturing presets, structured form, score ring, three visual drivers, suggested action, optional Arena draft and copy action. Editing inputs clears stale results.
 - **Demo queue:** add a scored example to the current page session. All added examples disappear on refresh; no database or personal records are created.
 - **Model insights:** visual data pipeline, real holdout metrics, baseline, action policy and limitations.
-- **Guided demo:** a four-step on-screen tour to explain the workflow with minimal narration. It does not replace understanding the implementation or the required walkthrough recording.
+- **Guided demo:** an eight-step, action-aware on-screen tour to explain the workflow with minimal narration. It does not replace understanding the implementation or the required walkthrough recording.
 
 Frontend assets are plain HTML/CSS/JavaScript, with no build step, third-party CDN, fonts or analytics requests. Responsive layouts, keyboard-focus styles, native dialogs and reduced-motion support are included. A jsdom interaction smoke check passed against the running API for loading, filters, list view, empty states, drilldown, presets, scoring, add-to-queue, fallback drafts, stale-result clearing, tour and insights. This is DOM-level testing, not a claim of visual browser verification.
+
+
+## First-time user onboarding
+
+A welcome screen appears on the first successful workspace load and can be dismissed. **Start walkthrough** launches eight contextual steps that highlight actual controls, guide required clicks, wait for the scoring response and finish on model evidence. Back, Exit and Escape are supported; replay with **Guided demo** or **?**. The guide never calls the optional Arena draft endpoint automatically. Browser-local storage remembers welcome dismissal only; no personal data is stored.
+
+- [New-user click-by-click guide](docs/USER_GUIDE.md)
+- [Reviewer walkthrough, four-minute recording script and submission checklist](docs/WALKTHROUGH.md)
+
+The interface and handoff documents are prepared for review. Recording the real video, arranging repository access, checking final links and submitting remain manual steps.
+
+
+### Onboarding regression tests (optional development tools)
+
+The app itself still requires no Node build step. To run the DOM-based walkthrough checks with Node.js 18+:
+
+```bash
+npm ci
+npm run test:ui
+```
+
+Four tests cover first-run welcome, dismissal/replay, all eight guided steps with required actions, optional draft non-invocation, Back and Escape cleanup. DOM tests mock API data and native dialog methods; they do not verify browser layout or replace the Python API/model tests.

@@ -152,6 +152,7 @@ $('#form').onsubmit = async e => {
     if (version !== revision) { $('#result').innerHTML = ''; $('#result-empty').hidden = false; return; }
     lastPayload = {...payload}; $('#result').innerHTML = resultHTML(result,payload,true);
     bindResult($('#result'),payload,result,true);
+    window.dispatchEvent(new Event('enquiry-scored'));
     if (window.innerWidth < 901) $('#result').scrollIntoView({behavior:'smooth',block:'start'});
   } catch (err) {
     if (version === revision) { $('#result').innerHTML = '<div class="error-state" role="alert"></div>'; $('.error-state',$('#result')).textContent = err.message; }
@@ -167,32 +168,12 @@ function renderInsights(m) {
   $('#accuracy').textContent = `${(m.accuracy*100).toFixed(1)}%`;
   $('#insight-metrics').innerHTML = items.map(([label,value,caption]) => `<div class="insight-metric"><span>${label}</span><strong>${(value*100).toFixed(1)}%</strong><p>${caption}</p></div>`).join('');
 }
-const tourSteps = [
-  {title:'One queue. A more focused day.',text:'Start with the highest estimated joining likelihood. Filter by priority, switch between cards and a compact list, or search by course and source. Every enquiry here is fictional.',cards:[['60','Demo enquiries'],['High','Call-ready filter'],['0–100','Lead score']]},
-  {title:'A score you can actually inspect.',text:'Open “View reasons” on any card. You’ll see the three strongest model drivers and a concrete next step. These are statistical associations—not judgments about a student’s merit.',cards:[['01','Estimated likelihood'],['02','Three model drivers'],['03','One next action']]},
-  {title:'Try a scenario. See what changes.',text:'In the scoring studio, choose “Ready to join” or “Needs nurturing”, then generate a score. Change the inputs and score again. Add your example to the temporary demo queue or draft a follow-up for human review.',cards:[['Input','A fictional enquiry'],['Score','Local trained model'],['Act','Human-reviewed draft']]},
-  {title:'Good demos are honest demos.',text:'Model insights shows accuracy, precision, recall and the baseline. All results come from synthetic holdout data. Local scoring has no external API charge; optional Arena drafts may cost money. You’re ready to explore.',cards:[['2,000','Synthetic records'],['600','Held-out examples'],['Human','Final decision']]}
-];
-function renderTour() {
-  const step = tourSteps[tourStep];
-  $('#tour-progress').textContent = `${tourStep+1} / ${tourSteps.length}`;
-  $('#tour-content').innerHTML = `<div class="tour-illustration">${step.cards.map(([n,t]) => `<div class="mini-card"><span>✧</span><strong>${n}</strong><small>${t}</small></div>`).join('')}</div><h2>${step.title}</h2><p>${step.text}</p>`;
-  $('#tour-dots').innerHTML = tourSteps.map((_,i) => `<i class="${i === tourStep ? 'active' : ''}"></i>`).join('');
-  $('#tour-back').disabled = tourStep === 0;
-  $('#tour-next').textContent = tourStep === tourSteps.length-1 ? 'Try the scoring studio →' : 'Next →';
-}
-function openTour() { tourStep = 0; renderTour(); $('#tour').showModal(); }
-['#tour-start','#tour-sidebar','#help'].forEach(id => { $(id).onclick = openTour; });
-$('#tour-back').onclick = () => { if (tourStep > 0) { tourStep--; renderTour(); } };
-$('#tour-next').onclick = () => {
-  if (tourStep < tourSteps.length-1) { tourStep++; renderTour(); }
-  else { $('#tour').close(); page('studio'); $('[data-preset="hot"]').click(); }
-};
 async function load() {
   $('#notice').textContent = 'Loading your workspace…';
   try {
     const [rows,m] = await Promise.all([api('/api/enquiries'),api('/api/metrics')]);
     leads = rows; metrics = m; renderStats(); renderInsights(m); renderQueue();
+    window.dispatchEvent(new Event('workspace-ready'));
   } catch (err) {
     $('#notice').innerHTML = '<div class="error-state"><p></p><button class="button secondary" id="retry">Retry loading ↻</button></div>';
     $('.error-state p').textContent = err.message; $('#retry').onclick = load;
