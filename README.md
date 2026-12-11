@@ -114,4 +114,9 @@ npm ci
 npm run test:ui
 ```
 
-Four tests cover first-run welcome, dismissal/replay, all eight guided steps with required actions, optional draft non-invocation, Back and Escape cleanup. DOM tests mock API data and native dialog methods; they do not verify browser layout or replace the Python API/model tests.
+Eight tests cover scenario comparison (success, ties, failures and stale responses), first-run welcome, dismissal/replay, all eight guided steps with required actions, optional draft non-invocation, Back and Escape cleanup. DOM tests mock API data and native dialog methods; they do not verify browser layout or replace the Python API/model tests.
+
+
+### Side-by-side scenario comparison
+
+In **Scoring studio**, scroll to **See the difference, side by side**. Select scenarios A and B, then click **Compare scenarios ↔**. Defaults compare Ready to join with Needs nurturing. Both predictions come from the same `/api/score` endpoint: the screen shows each score, priority, three drivers and next action, plus the score gap and an input-difference table. Identical scenarios reuse one prediction. Changing a selection clears stale results; failed comparisons can be retried. This does not alter the scoring form, add queue records, call Arena or send messages. Multiple input differences are illustrative associations, not a causal experiment.

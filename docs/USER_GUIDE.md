@@ -66,3 +66,14 @@ Never use a score to deny a student access or judge their ability. Human judgmen
 | Added lead disappears | Expected: demo additions reset on refresh. |
 
 For local setup see [README](../README.md). For a recording-ready presentation see [WALKTHROUGH](WALKTHROUGH.md).
+
+
+## Compare two examples (ideal for the video)
+
+1. Open **Scoring studio** and scroll to **See the difference, side by side** below the main form.
+2. Leave **Scenario A: Ready to join** and **Scenario B: Needs nurturing**, or select different examples.
+3. Click **Compare scenarios ↔**. The local API scores both examples.
+4. Read the score gap, three drivers and next action on each card. The input table highlights differing fields.
+5. Change a dropdown and compare again to refresh. Choosing the same scenario on both sides shows a tie.
+
+No paid AI request is made. Existing form values and the queue are unchanged. Differences reflect multiple synthetic inputs; do not describe them as proven causal effects.
